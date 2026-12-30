@@ -40,11 +40,11 @@ const hearts = [
 
     // Bottom
     { name: "Arabic", left: 30.5, top: 62.9, width: 9.2, height: 11.8 , audio: "audios/arabic.m4a"},
-    { name: "Portuguese", left: 42.7, top: 62.8, width: 10.0, height: 12.7 , audio: "audios/portuguese.m4a"},
+    { name: "Portuguese", left: 42.7, top: 62.8, width: 10.0, height: 12.7 , audio: "audios/Portuguese.m4a"},
     { name: "Dutch", left: 54.2, top: 66.0, width: 8.8, height: 11.5 , audio: "audios/Dutch.m4a"},
     { name: "Vietnamese", left: 64.4, top: 70.2, width: 8.1, height: 10.5 , audio: "audios/Vietnamese.m4a"},
     { name: "Filipino", left: 69.5, top: 62.7, width: 8.9, height: 10.7 , audio: "audios/filipino.m4a"},
-    { name: "Italian", left: 77.0, top: 58.4, width: 8.5, height: 10.3, audio: "audios/italian.m4a" }
+    { name: "Italian", left: 77.0, top: 58.4, width: 8.5, height: 10.3, audio: "audios/Italian.m4a" }
 ];
 let currentAudio = null;
 // Create buttons automatically
