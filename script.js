@@ -78,3 +78,92 @@ hearts.forEach(function(heart, index) {
     hotspotLayer.appendChild(button);
 
 });
+
+
+
+const openLetter = document.getElementById("openLetter");
+const poemContainer = document.getElementById("poemContainer");
+const poemVoice = new Audio("audios/lovePoem.m4a");
+poemVoice.volume = 0.85;
+const poemText = document.getElementById("poemText");
+
+const poem = [
+    "மொழி வெவ்வேறாய் இருந்தாலும் அர்த்தம் ஒன்றுதான்…",
+    "உடல் வெவ்வேறாய் இருந்தாலும் நம் காதல் ஒன்றுதான்…",
+    "",
+    "பல வேறு மொழிகளிலே நான் சொல்ல வருவது,",
+    "என் பல நூறு உணர்ச்சிகளின் வெளிப்பாடு…",
+    "",
+    "உன் இனிய பிறந்த நாளில் நான் வேண்டும் வரமொன்று…",
+    "",
+    "பார்க்கும் இடமெல்லாம் உன் முகமாக,",
+    "கேட்கும் குரலெல்லாம் உன் குரலாக,",
+    "நான் இருக்கும் நாள் வரையில் உன் அருகிலேயே இருக்கும்",
+    "அந்த ஒரு வரம் தருவாயா?",
+    "",
+    "வரம் ஒன்றை நான் பெற்று,",
+    "வாழ்த்தொன்றை உனக்களிப்பேன்…",
+    "",
+    "இனிய பிறந்தநாள் வாழ்த்துகள் என் அன்பே…",
+    "",
+    "Wish you many more happy birthdays, my love! ❤️"
+];
+
+openLetter.addEventListener("click", function() {
+
+    openLetter.classList.add("opened");
+
+    setTimeout(function() {
+        poemVoice.currentTime = 0;
+        poemVoice.play().catch(error => {
+        console.log("Audio playback failed:", error);
+          });
+        poemContainer.classList.add("show-poem");
+        poemText.innerHTML = "";
+
+        let lineIndex = 0;
+
+        function typeNextLine() {
+
+            if (lineIndex >= poem.length) return;
+
+            const line = poem[lineIndex];
+
+            if (line === "") {
+                const space = document.createElement("div");
+                space.style.height = "15px";
+                poemText.appendChild(space);
+                lineIndex++;
+                setTimeout(typeNextLine, 300);
+                return;
+            }
+
+            const span = document.createElement("span");
+            span.className = "poem-line typing-cursor";
+            poemText.appendChild(span);
+
+            let charIndex = 0;
+
+            function typeCharacter() {
+
+                if (charIndex < line.length) {
+                    span.textContent += line.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeCharacter, 90);
+                } else {
+                    span.classList.remove("typing-cursor");
+                    lineIndex++;
+                    setTimeout(typeNextLine, 500);
+                }
+
+            }
+
+            typeCharacter();
+        }
+
+        typeNextLine();
+
+    }, 900);
+
+});
+
